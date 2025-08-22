@@ -25,6 +25,9 @@ else
   echo $USER_INFO_FORMATTED | while read GAMES_PLAYED BEST_GAME
   do 
     echo Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.
+    # increase game number
+    (( GAMES_PLAYED++ ))
+    UPDATE_GAMES_PLAYED=$($PSQL "UPDATE users SET games_played = $GAMES_PLAYED WHERE username = '$USERNAME'")
   done 
 fi
 
@@ -68,9 +71,6 @@ GUESS_OUTPUT() {
 
 echo -e "\nGuess the secret number between 1 and 1000:\n"
 
-# increase game number
-(( GAMES_PLAYED++ ))
-UPDATE_GAMES_PLAYED=$($PSQL "UPDATE users SET games_played = $GAMES_PLAYED WHERE username = '$USERNAME'")
 
 # play guessing game
 GUESS_OUTPUT

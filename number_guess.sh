@@ -34,7 +34,6 @@ GUESS_NUMBER=0
 GUESS_OUTPUT() {
   read GUESS
   (( GUESS_NUMBER++ ))
-  echo $GUESS_NUMBER
   # if guess is an integer
   if [[ $GUESS =~ ^[0-9]+$ ]]
   then 
@@ -57,7 +56,7 @@ GUESS_OUTPUT() {
       # if current game is first game or better than previous best game
       if [[ -z $BEST_GAME || $GUESS_NUMBER -lt $BEST_GAME ]]
       then
-        INSERT_GUESS_NUMBER=$($PSQL "UPDATE users SET best_game = $GUESS_NUMBER WHERE username = '$USERNAME'")
+        UPDATE_GUESS_NUMBER=$($PSQL "UPDATE users SET best_game = $GUESS_NUMBER WHERE username = '$USERNAME'")
       fi
     fi
   # if guess is not an integer

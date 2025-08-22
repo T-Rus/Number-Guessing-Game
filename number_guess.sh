@@ -29,10 +29,12 @@ else
 fi
 
 
-
+GUESS_NUMBER=0
 # function to create output from guess
 GUESS_OUTPUT() {
   read GUESS
+  (( GUESS_NUMBER++ ))
+  echo $GUESS_NUMBER
   # if guess is an integer
   if [[ $GUESS =~ ^[0-9]+$ ]]
   then 
@@ -49,7 +51,14 @@ GUESS_OUTPUT() {
     # if guess is right
     elif [[ $GUESS -eq $RANDOM_NUMBER ]]
     then
-      echo -e "\nYou guessed it in <number_of_guesses> tries. The secret number was $RANDOM_NUMBER. Nice job!"
+      echo -e "\nYou guessed it in $GUESS_NUMBER tries. The secret number was $RANDOM_NUMBER. Nice job!"
+      # get best game
+      BEST_GAME=$($PSQL "SELECT best_game FROM users WHERE username = '$USERNAME'")
+      # if current game is first game or better than previous best game
+      if [[ -z $BEST_GAME || $GUESS_NUMBER -lt $BEST_GAME ]]
+      then
+        INSERT_GUESS_NUMBER=$($PSQL "UPDATE users SET best_game = $GUESS_NUMBER WHERE username = '$USERNAME'")
+      fi
     fi
   # if guess is not an integer
   else

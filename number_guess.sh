@@ -32,29 +32,32 @@ fi
 
 # function to create output from guess
 GUESS_OUTPUT() {
+  read GUESS
   # if guess is an integer
   if [[ $GUESS =~ ^[0-9]+$ ]]
   then 
   # if guess is too high
     if [[ $GUESS -gt $RANDOM_NUMBER ]]
     then
-      echo "It's lower than that, guess again:"
+      echo -e "\nIt's lower than that, guess again:"
+      GUESS_OUTPUT
     # if guess is too low
     elif [[ $GUESS -lt $RANDOM_NUMBER ]]
     then
-      echo "It's higher than that, guess again:"
+      echo -e "\nIt's higher than that, guess again:"
+      GUESS_OUTPUT
     # if guess is right
     elif [[ $GUESS -eq $RANDOM_NUMBER ]]
     then
-      echo You guessed it in <number_of_guesses> tries. The secret number was <secret_number>. Nice job!
+      echo -e "\nYou guessed it in <number_of_guesses> tries. The secret number was $RANDOM_NUMBER. Nice job!"
     fi
   # if guess is not an integer
   else
     echo That is not an integer, guess again:
+    GUESS_OUTPUT
   fi    
 }
 
 echo -e "\nGuess the secret number between 1 and 1000:\n"
-read GUESS
 
 GUESS_OUTPUT

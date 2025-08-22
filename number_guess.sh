@@ -15,20 +15,14 @@ if [[ -z $USER_ID ]]
 then 
   # create new user
   INSERT_USER=$($PSQL "INSERT INTO users(username, games_played) VALUES('$USERNAME', 0)") 
-  echo Welcome, $USERNAME! It looks like this is your first time here.
+  echo "Welcome, $USERNAME! It looks like this is your first time here."
   # get new user id
   USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$USERNAME'")
 else
   # if found, get information
-  USER_INFO=$($PSQL "SELECT games_played, best_game FROM users WHERE user_id = '$USER_ID'")
-  USER_INFO_FORMATTED=$(echo $USER_INFO | sed 's/|/ /g')
-  echo $USER_INFO_FORMATTED | while read GAMES_PLAYED BEST_GAME
-  do 
-    echo Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.
-    # increase game number
-    (( GAMES_PLAYED++ ))
-    UPDATE_GAMES_PLAYED=$($PSQL "UPDATE users SET games_played = $GAMES_PLAYED WHERE username = '$USERNAME'")
-  done 
+  GAMES_PLAYED=$($PSQL "SELECT games_played FROM users WHERE user_id = '$USER_ID'")
+  BEST_GAME=$($PSQL "SELECT best_game FROM users WHERE user_id = '$USER_ID'")
+  echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
 
 
@@ -71,6 +65,9 @@ GUESS_OUTPUT() {
 
 echo -e "\nGuess the secret number between 1 and 1000:\n"
 
+# increase game number
+(( GAMES_PLAYED++ ))
+UPDATE_GAMES_PLAYED=$($PSQL "UPDATE users SET games_played = $GAMES_PLAYED WHERE username = '$USERNAME'")
 
 # play guessing game
 GUESS_OUTPUT

@@ -54,8 +54,7 @@ GUESS_OUTPUT() {
   fi    
 }
 
-
-# get guess input
-GUESS=Hola
+echo -e "\nGuess the secret number between 1 and 1000:\n"
+read GUESS
 
 GUESS_OUTPUT

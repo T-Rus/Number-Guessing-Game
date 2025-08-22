@@ -15,18 +15,19 @@ if [[ -z $USER_ID ]]
 then 
   # create new user
   INSERT_USER=$($PSQL "INSERT INTO users(username, games_played) VALUES('$USERNAME', 0)") 
+  echo Welcome, $USERNAME! It looks like this is your first time here.
   # get new user id
   USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$USERNAME'")
 else
   # if found, get information
   USER_INFO=$($PSQL "SELECT games_played, best_game FROM users WHERE user_id = '$USER_ID'")
   USER_INFO_FORMATTED=$(echo $USER_INFO | sed 's/|/ /g')
-  echo $USER_INFO_FORMATTED
+  echo $USER_INFO_FORMATTED | while read GAMES_PLAYED BEST_GAME
+  do 
+    echo Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses.
+  done 
 fi
 
-
-
-# function to create output from username
 
 # get guess input
 

@@ -2,7 +2,7 @@
 
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 
-echo $(( RANDOM % 1000 + 1 ))
+RANDOM_NUMBER=$(( RANDOM % 1000 + 1 ))
 
 echo -e "\nEnter your username:\n"
 
@@ -29,6 +29,33 @@ else
 fi
 
 
-# get guess input
 
 # function to create output from guess
+GUESS_OUTPUT() {
+  # if guess is an integer
+  if [[ $GUESS =~ ^[0-9]+$ ]]
+  then 
+  # if guess is too high
+    if [[ $GUESS -gt $RANDOM_NUMBER ]]
+    then
+      echo "It's lower than that, guess again:"
+    # if guess is too low
+    elif [[ $GUESS -lt $RANDOM_NUMBER ]]
+    then
+      echo "It's higher than that, guess again:"
+    # if guess is right
+    elif [[ $GUESS -eq $RANDOM_NUMBER ]]
+    then
+      echo You guessed it in <number_of_guesses> tries. The secret number was <secret_number>. Nice job!
+    fi
+  # if guess is not an integer
+  else
+    echo That is not an integer, guess again:
+  fi    
+}
+
+
+# get guess input
+GUESS=Hola
+
+GUESS_OUTPUT
